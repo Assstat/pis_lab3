@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Архив статей</title>
+</head>
+<body>
+    <div class="header">
+        <img src="{% static 'articles/img/logo.svg' %}" alt="Логотип блога" width="80" height="80">
+        <h1>Архив статей</h1>
+    </div>
+    <div class="archive">
+        {% for post in posts %}
+            <div class="one-post">
+                <h2 class="post-title">{{ post.title }}</h2>
+                <div class="article-info">
+                    <div class="article-author">{{ post.author.username }}</div>
+                    <div class="article-created-date">{{ post.created_date|date:'d.m.Y' }}</div>
+                </div>
+                <p class="article-text">{{ post.get_excerpt }}</p>
+            </div>
+        {% empty %}
+            <p>Пока нет статей. Добавьте первую запись через <a href="{% url 'admin:articles_article_add' %}">административную панель</a>.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-labelledby="title">
+  <title id="title">Логотип блога</title>
+  <rect x="4" y="4" width="72" height="72" rx="18" fill="#1abc9c"/>
+  <path d="M23 23h34v7H31v8h22v7H31v8h26v7H23z" fill="#fff"/>
+</svg>
